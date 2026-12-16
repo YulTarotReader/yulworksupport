@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17120d">
+<title>Tra cứu công việc của Yul</title>
+<meta name="claude:search" content="Sổ tra cứu nghề cho người đọc bài: Tarot (thời gian, sức khỏe, chiêm tinh, nghề nghiệp, số lặp), Tử vi (thiên can địa chi, tứ hóa, lục thập hoa giáp, cung mệnh hướng, lộc mã quý nhân, vòng tràng sinh), Lenormand 36 lá và Grand Lenormand, Tea Leaf 200 lá. Có tìm kiếm toàn bộ, công cụ tính can chi, cung phi và tuần Tarot. Phong cách tranh thủy mặc phương Đông với màu vàng đất, đỏ gạch, xanh ô liu và kem sữa.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--cream:light-dark(#F5EBD7,#17130e);--paper:light-dark(#FBF6EC,#221c15);--paper2:light-dark(#efe2c8,#2c2419);--ink:light-dark(#2B2118,#F1E6D0);--muted:light-dark(#76664f,#b9a98c);--line:light-dark(rgba(43,33,24,.14),rgba(241,230,208,.14));--ochre:#C9973E;--terra:light-dark(#B85C38,#d9784f);--olive:light-dark(#6b7545,#a3ad74);--black:#17120d;--sh:0 8px 24px light-dark(rgba(80,50,20,.10),rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.08;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+.hidden{display:none!important}
+img{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:var(--black);color:#f3e7cf;border-bottom:3px solid var(--terra)}
+.top-in{max-width:1240px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex:none}
+.brand img{width:46px;height:46px;border-radius:8px;display:block}
+.brand b{font:700 21px 'Cormorant Garamond',serif;letter-spacing:.01em;display:block;line-height:1}
+.brand small{font-size:12px;color:#c9b48c}
+.tnav{display:flex;gap:4px;margin-left:auto}
+.tnav a{color:#e9dcc0;text-decoration:none;padding:9px 12px;border-radius:8px;font-weight:500;font-size:15px;min-height:42px;display:flex;align-items:center}
+.tnav a:hover{background:rgba(255,255,255,.08)}
+.tnav a.on{background:var(--terra);color:#fff}
+.qbox{position:relative;width:260px;flex:none}
+.qbox input{width:100%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:9px 14px;min-height:42px;font-size:16px}
+.qbox input::placeholder{color:#b8a67f}
+.bnav{display:none}
+@media(max-width:980px){.tnav{display:none}.qbox{width:auto;flex:1}.brand small{display:none}
+ .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--black);border-top:2px solid var(--terra);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .bnav a{color:#d8c8a5;text-decoration:none;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;border-radius:8px;min-height:48px;justify-content:center}
+ .bnav a b{font:700 18px 'Cormorant Garamond',serif;line-height:1}
+ .bnav a.on{background:var(--terra);color:#fff}
+ body{padding-bottom:70px}}
+@media(max-width:520px){.brand b{font-size:18px}.brand img{width:40px;height:40px}}
+</style>
+<header class="top"><div class="top-in">
+ <a class="brand" href="#home"><img src="img/logo.jpg" alt="Logo Yul Tarot Reader"><span><b>Tra cứu của Yul</b><small>Tarot · Tử vi · Lenormand · Tea Leaf</small></span></a>
+ <nav class="tnav" id="tnav"></nav>
+ <div class="qbox"><input id="q" type="search" placeholder="Tìm lá bài, bệnh, nghề, năm sinh…" aria-label="Tìm kiếm toàn bộ"></div>
+</div></header>
+<nav class="bnav" id="bnav"></nav>
+
+<style>
+.wrap{max-width:1240px;margin:auto;padding:22px 16px 60px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,light-dark(#efe1c4,#2a2219),var(--cream));border-bottom:1px solid var(--line)}
+.hero svg{position:absolute;inset:auto 0 0 0;width:100%;height:100%;pointer-events:none}
+.hero-in{position:relative;max-width:1240px;margin:auto;padding:46px 16px 64px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);margin:0 0 10px}
+.hero h1 em{color:var(--terra);font-style:italic}
+.hero p{font-size:18px;color:var(--muted);max-width:560px;margin:0 0 18px}
+.hero .logo{justify-self:center;width:min(260px,60vw);aspect-ratio:1;border-radius:18px;box-shadow:0 20px 50px rgba(30,15,5,.35);display:block}
+@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr);padding:28px 16px 40px}.hero .logo{width:150px;order:-1;justify-self:start}}
+.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-34px;position:relative}
+@media(max-width:980px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.mods{grid-template-columns:minmax(0,1fr)}}
+.mod{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--sh);border-top:6px solid var(--c)}
+.mod h2{margin:0 0 4px;font-size:30px}
+.mod h2 a{color:inherit;text-decoration:none}
+.mod p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.mod ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.mod li a{display:flex;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px}
+.mod li a:hover{background:var(--paper2)}
+.mod li a span{color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--terra);color:#fff;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+</style>
+<main id="main"></main>
+
+<style>
+.page{display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr);gap:12px}}
+.side{position:sticky;top:84px;align-self:start}
+.side h2{font-size:30px;margin:0 0 10px;color:var(--c)}
+.side a{display:block;padding:9px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:500;border-left:3px solid transparent}
+.side a:hover{background:var(--paper2)}
+.side a.on{background:var(--paper);border-left-color:var(--c);font-weight:700;box-shadow:var(--sh)}
+@media(max-width:860px){.side{position:static}.side nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.side a{flex:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px}.side a.on{border-color:var(--c);background:var(--c);color:#fff;box-shadow:none}.side h2{font-size:26px;margin-bottom:6px}}
+.ph h1{font-size:clamp(32px,4.4vw,46px);margin:0 0 6px}
+.ph p{margin:0 0 18px;color:var(--muted);max-width:760px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--sh);margin-bottom:16px}
+.card h3{font-size:24px;margin:0 0 10px}
+.card h4{font-size:15px;margin:16px 0 6px;color:var(--terra);font-family:'Be Vietnam Pro',sans-serif;font-weight:700}
+.prose{overflow-wrap:anywhere}.prose p{margin:0 0 8px}
+.prose hr{border:0;border-top:1px dashed var(--line);margin:14px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 13px;min-height:38px;font-size:14px;font-weight:600;cursor:pointer}
+.chips button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.filter{width:100%;max-width:420px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;min-height:44px;font-size:16px;margin-bottom:12px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+.ic.tcard img{aspect-ratio:300/522;object-fit:cover;background:#111}.tcard{transition:transform .15s}.tcard:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.tbig{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:14px}.tbig img{width:100%;border-radius:10px;box-shadow:var(--sh);cursor:zoom-in}@media(max-width:600px){.tbig{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px}}
+.tc{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:2/3;padding:10px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(160deg,var(--paper),var(--paper2));text-decoration:none;color:var(--ink);position:relative;overflow:hidden;transition:transform .15s}
+.tc:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.tc::before{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--s) 45%,transparent);border-radius:7px;pointer-events:none}
+.tc .n{font:700 26px 'Cormorant Garamond',serif;color:var(--s)}
+.tc .g{font-size:34px;text-align:center;color:var(--s);opacity:.85;line-height:1}
+.tc b{font:700 17px/1.1 'Cormorant Garamond',serif}
+.tc small{font-size:12px;color:var(--muted);display:block}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ic{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0}
+.ic img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--paper2)}
+.ic.tall img{aspect-ratio:2/3;object-fit:contain;padding:6px}
+.ic div{padding:8px 10px}
+.ic b{display:block;font:700 18px/1.1 'Cormorant Garamond',serif}
+.ic small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35;margin-top:3px}
+.kv{display:grid;grid-template-columns:minmax(110px,auto) minmax(0,1fr);gap:8px 16px;margin:0}
+.kv dt{color:var(--muted);font-size:14px}.kv dd{margin:0;font-weight:500}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14.5px}
+th{font-size:12.5px;color:var(--muted);font-weight:600}
+tr.hl td{background:color-mix(in srgb,var(--ochre) 22%,transparent)}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--paper2)}
+.pill.g{background:color-mix(in srgb,var(--olive) 25%,transparent);color:var(--olive)}
+.pill.r{background:color-mix(in srgb,var(--terra) 20%,transparent);color:var(--terra)}
+.pill.o{background:color-mix(in srgb,var(--ochre) 28%,transparent);color:light-dark(#7a5615,#e2b766)}
+.form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px}
+.form label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted);font-weight:600}
+.form input,.form select{border:1px solid var(--line);background:var(--cream);border-radius:9px;padding:8px 10px;min-height:44px;font-size:16px;color:var(--ink);min-width:110px}
+.big{font:700 clamp(30px,4vw,42px)/1 'Cormorant Garamond',serif;color:var(--terra)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
+.stats div{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stats span{display:block;font-size:12.5px;color:var(--muted)}.stats b{font-size:17px}
+.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:460px}
+.dirs div{border-radius:10px;padding:8px;text-align:center;font-size:13px;border:1px solid var(--line);background:var(--cream)}
+.dirs b{display:block;font-size:15px}
+.dirs .good{background:color-mix(in srgb,var(--olive) 22%,var(--cream));border-color:var(--olive)}
+.dirs .bad{background:color-mix(in srgb,var(--terra) 14%,var(--cream))}
+.dirs .mid{background:var(--black);color:#f3e7cf;display:grid;place-items:center}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.figs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px;cursor:zoom-in}
+.figs img{display:block;width:100%;height:170px;object-fit:contain}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:0 0 14px;overflow-x:auto;scrollbar-width:none}
+.tabs button{border:0;background:none;padding:10px 14px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;min-height:44px}
+.tabs button.on{border-bottom-color:var(--terra);color:var(--terra)}
+.crumb{font-size:14px;margin-bottom:8px}.crumb a{color:var(--terra)}
+.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.weeks a{display:flex;gap:8px;align-items:baseline;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--cream);text-decoration:none;color:var(--ink);font-size:14px}
+.weeks a b{color:var(--terra);min-width:28px}
+.weeks a.now{background:var(--terra);color:#fff}.weeks a.now b{color:#fff}
+.note{font-size:13px;color:var(--muted)}
+.res a{display:block;padding:10px 12px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.res a:hover{background:var(--paper2)}
+.res small{display:block;color:var(--muted);font-size:13px}
+.res em{font-style:normal;color:var(--terra);font-size:12px;font-weight:700;margin-right:6px}
+mark{background:color-mix(in srgb,var(--ochre) 45%,transparent);color:inherit;border-radius:3px}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(15,10,5,.88);display:flex;align-items:center;justify-content:center;padding:12px;flex-direction:column;gap:8px}
+.lb img{max-width:100%;max-height:86vh;border-radius:8px;background:#fff}
+.lb p{color:#f3e7cf;margin:0;text-align:center;font-size:14px;max-width:760px}
+.lb button{position:absolute;top:10px;right:10px}
+.split{display:grid;grid-template-columns:minmax(0,var(--w)) minmax(0,1fr);gap:20px;align-items:start}@media(max-width:600px){.split{grid-template-columns:minmax(0,1fr)}.split>img{max-width:200px}}.kv dd{overflow-wrap:anywhere}
+.combo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14.5px}
+.combo b{white-space:nowrap}
+</style>
+<div id="lb"></div>
+
+<script src="data.js"></script>
+<script>
+{
+const D=window.YUL_DATA||{};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>[...String(s||'').normalize('NFC')].map(c=>c==='đ'||c==='Đ'?'d':c.normalize('NFD')[0]).join('').toLowerCase();
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+const pad=n=>String(n).padStart(2,'0');
+let ui={tab:'health',tf:'all',lf:'',tq:'',lq:'',yr:1990,sex:'nam',yr2:1992,c1:1,c2:2,can:0,q:''};
+try{const s=JSON.parse(localStorage.getItem('yul-tracuu')||'null');if(s)ui={...ui,...s}}catch(e){}
+const keep=()=>{try{localStorage.setItem('yul-tracuu',JSON.stringify(ui))}catch(e){}};
+
+/* ===== TAROT ===== */
+const MAJ=[['The Fool','Kẻ Khờ'],['The Magician','Nhà Ảo Thuật'],['The High Priestess','Nữ Tư Tế'],['The Empress','Hoàng Hậu'],['The Emperor','Hoàng Đế'],['The Hierophant','Giáo Hoàng'],['The Lovers','Tình Nhân'],['The Chariot','Cỗ Xe'],['Strength','Sức Mạnh'],['The Hermit','Ẩn Sĩ'],['Wheel of Fortune','Bánh Xe Số Phận'],['Justice','Công Lý'],['The Hanged Man','Người Treo Ngược'],['Death','Cái Chết'],['Temperance','Tiết Độ'],['The Devil','Ác Quỷ'],['The Tower','Tòa Tháp'],['The Star','Ngôi Sao'],['The Moon','Mặt Trăng'],['The Sun','Mặt Trời'],['Judgement','Phán Xét'],['The World','Thế Giới']];
+const RANKS=['Ace','2','3','4','5','6','7','8','9','10','Page','Knight','Queen','King'];
+const SUITS=[['Wands','Gậy','#b85c38','🜂'],['Cups','Cốc','#4f7a8a','🜄'],['Swords','Kiếm','#6f6a7d','🜁'],['Pentacles','Tiền','#7a8450','🜃']];
+const ROMAN=['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
+const CARDS=[...MAJ.map((m,i)=>({id:'M'+pad(i),en:m[0],vi:m[1],maj:1,num:ROMAN[i],s:'#9a6f22',g:'✦',su:'maj'})),...SUITS.flatMap(([su,svi,col,gl])=>RANKS.map(r=>({id:`${r}-${su}`,en:`${r} of ${su}`,vi:`${r==='Ace'?'Át':r} ${svi}`,num:r==='Ace'?'A':r.length>2?r[0]:r,s:col,g:gl,su})))];
+const CB=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+const slug=id=>id.toLowerCase();const unslug=s=>CARDS.find(c=>slug(c.id)===s)?.id;
+const WEEKS=['7-Cups','King-Wands','8-Pentacles','Ace-Cups','5-Wands','3-Swords','9-Cups','2-Wands','Queen-Pentacles','Knight-Swords','10-Wands','4-Pentacles','2-Swords','9-Pentacles','King-Cups','8-Swords','6-Wands','7-Pentacles','3-Cups','10-Swords','Knight-Wands','10-Cups','6-Pentacles','Queen-Swords','4-Cups','Ace-Wands','King-Pentacles','5-Swords','3-Pentacles','Knight-Cups','Queen-Cups','4-Wands','Ace-Swords','9-Wands','5-Cups','8-Wands','10-Pentacles','2-Cups','6-Swords','7-Wands','Knight-Pentacles','4-Swords','6-Cups','Queen-Wands','2-Pentacles','9-Swords','Ace-Pentacles','7-Swords','5-Pentacles','3-Wands','King-Swords','8-Cups'];
+const MDAY={M01:'Chủ nhật',M02:'Thứ 2',M03:'Thứ 6',M04:'Thứ 5',M05:'Thứ 6',M06:'Chủ nhật',M07:'Thứ 5',M08:'Thứ 4',M09:'Chủ nhật',M10:'Thứ 6',M11:'Thứ 6',M12:'Thứ 4',M13:'Thứ 3',M14:'Thứ 2',M15:'Thứ 7',M16:'Thứ 3',M17:'Thứ 7',M18:'Thứ 2',M19:'Thứ 3',M20:'Thứ 3'};
+const WDAY=[['Chủ nhật','M19'],['Thứ 2','M02'],['Thứ 3','M16'],['Thứ 4','M01'],['Thứ 5','M10'],['Thứ 6','M03'],['Thứ 7','M21']];
+const TIMING=['bốc đồng, những điều xảy ra rất nhanh chóng, không có kế hoạch trước.','xảy ra một cách nhanh chóng nhưng chỉ sau khi đã sắp xếp, lên kế hoạch và cần cố gắng, nỗ lực nhiều.','chậm, sự việc chỉ xảy ra sau một cái gì đó được tiết lộ hoặc phát hiện, mất thời gian và công sức.','dần dần, ổn định, mọi thứ cần thời gian để phát triển.','mất một thời gian dài để định hình nhưng sau đó sẽ tiến triển nhanh chóng.','chỉ xảy ra sau khi thực hiện các liên kết, cam kết, giao ước (tâm linh, quan hệ), sau đó sự việc sẽ phát triển tuần tự đều đặn.','chỉ xảy ra sau khi một quyết định hoặc một sự thay đổi trong suy nghĩ, sau đó sự việc sẽ phát triển nhanh chóng.','cần sự hỗ trợ của bên trong và bên ngoài. Cần được sự quan tâm của nhiều người.','chỉ xảy ra sau khi tập trung cao độ. Tốt nhất để tiến hành một cách cẩn thận, vừa phải.','xảy ra khá chậm hoặc sau một thời gian suy nghĩ cẩn thận, lập kế hoạch.','sự việc xảy ra lập đi lập lại theo chu kỳ, chú ý xem nó đã diễn đến giai đoạn nào.','sự việc xảy ra chỉ khi có sự cân bằng hoặc khi có quyết định, sau đó có thể tiến hành nhanh chóng.','dần dần, phát triển ổn định, rất chậm, để mọi thứ tự nhiên, không có gì ràng buộc. Lời khuyên của lá này là nên dừng lại và chờ đợi.','sự thay đổi lớn, bắt đầu chu kỳ mới.','phát triển vừa phải, dần dần.','sự việc dường như chững lại hoặc bị thụt lùi, sự việc xảy ra chỉ khi chúng ta đã được rút ra được bài học và bước ra khỏi quá khứ. Cần phải thay đổi nhận thức.','nhanh chóng, sự thay đổi lớn, không có kế hoạch, bất ngờ.','cần phải làm mới, thay đổi nhiều thứ, sau đó sự việc mới xảy ra một cách dễ dàng đến bất ngờ.','dần dần, thay đổi tự nhiên theo chu kỳ mặt trăng.','thay đổi hàng ngày, lên xuống liên tục theo những thăng trầm trong cuộc sống.','mọi thứ chỉ xảy ra sau khi nhận thức được nâng cao và tất cả những yếu tố cần thiết đã xảy ra.','thời gian dài vô định; quá khứ, hiện tại và tương lai đều có ý nghĩa, hãy chiêm nghiệm nó, rất có ích cho việc bạn đang mong chờ.'];
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const ASTRO=Object.fromEntries((D.astro||[]).map((r,i)=>['M'+pad(i),{p:cap(r[1]),z:cap(r[2])}]));
+const DEC={Wands:['Năng lượng Lửa',['Hỏa tinh','Bạch Dương'],['Mặt trời','Bạch Dương'],['Kim tinh','Bạch Dương'],['Thổ tinh','Sư Tử'],['Mộc tinh','Sư Tử'],['Hỏa tinh','Sư Tử'],['Thủy tinh','Nhân Mã'],['Mặt trăng','Nhân Mã'],['Thổ tinh','Nhân Mã']],
+ Cups:['Năng lượng Nước',['Kim tinh','Cự Giải'],['Thủy tinh','Cự Giải'],['Mặt trăng','Cự Giải'],['Hỏa tinh','Thiên Yết'],['Mặt trời','Thiên Yết'],['Kim tinh','Thiên Yết'],['Thổ tinh','Song Ngư'],['Mộc tinh','Song Ngư'],['Hỏa tinh','Song Ngư']],
+ Swords:['Năng lượng Khí',['Mặt trăng','Thiên Bình'],['Thổ tinh','Thiên Bình'],['Mộc tinh','Thiên Bình'],['Kim tinh','Bảo Bình'],['Thủy tinh','Bảo Bình'],['Mặt trăng','Bảo Bình'],['Mộc tinh','Song Tử'],['Hỏa tinh','Song Tử'],['Mặt trời','Song Tử']],
+ Pentacles:['Năng lượng Đất',['Mộc tinh','Ma Kết'],['Hỏa tinh','Ma Kết'],['Mặt trời','Ma Kết'],['Thủy tinh','Kim Ngưu'],['Mặt trăng','Kim Ngưu'],['Thổ tinh','Kim Ngưu'],['Mặt trời','Xử Nữ'],['Kim tinh','Xử Nữ'],['Thủy tinh','Xử Nữ']]};
+function astroOf(c){if(c.maj)return ASTRO[c.id]?[ASTRO[c.id].p,ASTRO[c.id].z].filter(Boolean).join(' · '):'';const r=RANKS.indexOf(c.id.split('-')[0]);if(r===0)return DEC[c.su][0];if(r>=1&&r<=9){const x=DEC[c.su][r];return x[0]+' & '+x[1]}return''}
+const mbti=id=>{const h=D.career?.[id]?.head||'';const m=h.match(/\b([EI][NS][TF][JP])\b/);return m?m[1]:''};
+const weeksOf=id=>WEEKS.map((w,i)=>w===id?i+1:0).filter(Boolean);
+const weekRange=(y,w)=>{const a=new Date(y,0,1+(w-1)*7),b=new Date(y,0,(w-1)*7+7);const f=d=>pad(d.getDate())+'/'+pad(d.getMonth()+1);return f(a)+' – '+f(b)};
+
+/* ===== TỬ VI ===== */
+const CAN=['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'],CHI=['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+const GIAP=['Chuột','Trâu','Hổ','Mèo','Rồng','Rắn','Ngựa','Dê','Khỉ','Gà','Chó','Heo'];
+const HANH_CAN=['Mộc','Mộc','Hỏa','Hỏa','Thổ','Thổ','Kim','Kim','Thủy','Thủy'],HANH_CHI=['Thủy','Thổ','Mộc','Mộc','Thổ','Hỏa','Hỏa','Thổ','Kim','Kim','Thổ','Thủy'];
+const NAPAM=[['Hải Trung Kim','Vàng trong biển'],['Lư Trung Hỏa','Lửa trong lò'],['Đại Lâm Mộc','Cây rừng lớn'],['Lộ Bàng Thổ','Đất bên đường'],['Kiếm Phong Kim','Vàng mũi kiếm'],['Sơn Đầu Hỏa','Lửa đầu núi'],['Giản Hạ Thủy','Nước dưới khe'],['Thành Đầu Thổ','Đất trên mặt thành'],['Bạch Lạp Kim','Vàng trong nến trắng'],['Dương Liễu Mộc','Cây dương liễu'],['Tuyền Trung Thủy','Nước suối'],['Ốc Thượng Thổ','Đất trên nóc nhà'],['Tích Lịch Hỏa','Lửa sấm sét'],['Tùng Bách Mộc','Cây tùng bách'],['Trường Lưu Thủy','Nước chảy mãi'],['Sa Trung Kim','Vàng trong cát'],['Sơn Hạ Hỏa','Lửa dưới núi'],['Bình Địa Mộc','Cây đồng bằng'],['Bích Thượng Thổ','Đất trên vách'],['Kim Bạch Kim','Vàng thếp mỏng'],['Phú Đăng Hỏa','Lửa trong đèn'],['Thiên Hà Thủy','Nước sông Thiên hà'],['Đại Dịch Thổ','Đất thuộc khu lớn'],['Thoa Xuyến Kim','Vàng trang sức'],['Tang Đố Mộc','Cây dâu'],['Đại Khê Thủy','Nước khe lớn'],['Sa Trung Thổ','Đất trong cát'],['Thiên Thượng Hỏa','Lửa trên trời'],['Thạch Lựu Mộc','Cây thạch lựu'],['Đại Hải Thủy','Nước biển lớn']];
+const GIAINGHIA={};(D.cung||[]).forEach(r=>{const i=((+r[0]-4)%60+60)%60;if(!GIAINGHIA[i])GIAINGHIA[i]=r[2]});
+const TUHOA=[['Liêm Trinh','Phá Quân','Vũ Khúc','Thái Dương'],['Thiên Cơ','Thiên Lương','Tử Vi','Thái Âm'],['Thiên Đồng','Thiên Cơ','Văn Xương','Liêm Trinh'],['Thái Âm','Thiên Đồng','Thiên Cơ','Cự Môn'],['Tham Lang','Thái Âm','Hữu Bật','Thiên Cơ'],['Vũ Khúc','Tham Lang','Thiên Lương','Văn Khúc'],['Thái Dương','Vũ Khúc','Thái Âm','Thiên Đồng'],['Cự Môn','Thái Dương','Văn Khúc','Văn Xương'],['Thiên Lương','Tử Vi','Thiên Phủ','Vũ Khúc'],['Phá Quân','Cự Môn','Thái Âm','Tham Lang']];
+const HOPCAN=[5,6,7,8,9,0,1,2,3,4],KHACCAN=[4,5,6,7,8,9,0,1,2,3];
+const TAMHOP=[[8,0,4],[2,6,10],[11,3,7],[5,9,1]],LUCHOP=[1,0,11,10,9,8,7,6,5,4,3,2],XUNG=i=>(i+6)%12;
+const LOC=[2,3,5,6,5,6,8,9,11,0];
+const MA=ch=>({8:2,0:2,4:2,2:8,6:8,10:8,11:5,3:5,7:5,5:11,9:11,1:11})[ch];
+const QUYNHAN=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[6,2],[3,5],[3,5]];
+const QN_NOTE=['Giáp, Mậu, Canh: Sửu (Ngưu) và Mùi (Dương)','Ất, Kỷ: Tý (Thử) và Thân (Hầu)','Bính, Đinh: Hợi (Trư) và Dậu (Kê)','Nhâm, Quý: Tỵ (Xà) và Mão (Thố)','Tân: Ngọ (Mã) và Dần (Hổ)'];
+const TS=['Trường sinh','Mộc dục','Quan đới','Lâm quan','Đế vượng','Suy','Bệnh','Tử','Mộ','Tuyệt','Thai','Dưỡng'];
+const TS_START=[11,6,2,9,2,9,5,0,8,3];
+const tsChi=(can,k)=>can%2===0?(TS_START[can]+k)%12:((TS_START[can]-k)%12+12)%12;
+const QUAI=['','Khảm','Khôn','Chấn','Tốn','','Càn','Đoài','Cấn','Ly'];
+const QINFO={Khảm:['Thủy','Bắc','Đông'],Khôn:['Thổ','Tây Nam','Tây'],Chấn:['Mộc','Đông','Đông'],Tốn:['Mộc','Đông Nam','Đông'],Càn:['Kim','Tây Bắc','Tây'],Đoài:['Kim','Tây','Tây'],Cấn:['Thổ','Đông Bắc','Tây'],Ly:['Hỏa','Nam','Đông']};
+const Q8=['Càn','Khảm','Cấn','Chấn','Tốn','Ly','Khôn','Đoài'];
+const DUNIEN=[['Phục vị','Lục sát','Thiên y','Ngũ quỷ','Họa hại','Tuyệt mệnh','Diên niên','Sinh khí'],['Lục sát','Phục vị','Ngũ quỷ','Thiên y','Sinh khí','Diên niên','Tuyệt mệnh','Họa hại'],['Thiên y','Ngũ quỷ','Phục vị','Lục sát','Tuyệt mệnh','Họa hại','Sinh khí','Diên niên'],['Ngũ quỷ','Thiên y','Lục sát','Phục vị','Diên niên','Sinh khí','Họa hại','Tuyệt mệnh'],['Họa hại','Sinh khí','Tuyệt mệnh','Diên niên','Phục vị','Thiên y','Ngũ quỷ','Lục sát'],['Tuyệt mệnh','Diên niên','Họa hại','Sinh khí','Thiên y','Phục vị','Lục sát','Ngũ quỷ'],['Diên niên','Tuyệt mệnh','Sinh khí','Họa hại','Ngũ quỷ','Lục sát','Phục vị','Thiên y'],['Sinh khí','Họa hại','Diên niên','Tuyệt mệnh','Lục sát','Ngũ quỷ','Thiên y','Phục vị']];
+const GOOD=['Sinh khí','Thiên y','Diên niên','Phục vị'];
+const yInfo=y=>{const i=((y-4)%60+60)%60;return{i,can:((y-4)%10+10)%10,chi:((y-4)%12+12)%12,na:NAPAM[Math.floor(i/2)],gn:GIAINGHIA[i]||''}};
+function cung(y,male){let k=male?(((7-(y-1930))%9)+9)%9:((((8+(y-1930)-1)%9)+9)%9)+1;if(male&&k===0)k=9;if(k===5)k=male?2:8;return QUAI[k]}
+
+/* ===== LENORMAND ===== */
+const LVI=['','Kỵ sĩ','Cỏ bốn lá','Con tàu','Ngôi nhà','Cái cây','Mây','Con rắn','Quan tài','Bó hoa','Lưỡi hái','Cây roi','Đôi chim','Đứa trẻ','Con cáo','Con gấu','Ngôi sao','Con cò','Con chó','Tòa tháp','Khu vườn','Ngọn núi','Ngã rẽ','Bầy chuột','Trái tim','Chiếc nhẫn','Quyển sách','Lá thư','Quý ông','Quý bà','Hoa ly','Mặt trời','Mặt trăng','Chìa khóa','Con cá','Mỏ neo','Thập giá'];
+const LC=n=>D.len?.cards?.[n]||D.len?.cards?.[String(n)];
+const PLAY={};(D.len?.pc||[]).forEach(r=>{PLAY[+r[2]]=r[0]+' '+r[1]});
+const lname=n=>{const c=LC(n);return c?c.name:''};
+
+/* ===== KHUNG ===== */
+const MODS=[['tarot','Tarot','var(--terra)','T',[['tarot','Tra theo lá bài','78 lá'],['tarot-thoi-gian','Thời gian','52 tuần'],['tarot-suc-khoe','Sức khỏe','78 lá'],['tarot-chiem-tinh','Chiêm tinh',''],['tarot-nghe-nghiep','Nghề nghiệp','78 lá'],['tarot-so-lap','Số lặp','']]],
+ ['tuvi','Tử vi','var(--olive)','V',[['tuvi','Thiên can địa chi & Tứ hóa',''],['tuvi-hoa-giap','Lục thập hoa giáp','60 năm'],['tuvi-cung-menh','Cung – mệnh – hướng',''],['tuvi-loc-ma','Lộc · Mã · Quý nhân',''],['tuvi-trang-sinh','Tràng sinh – sinh con',''],['tuvi-xem-ngay','Xem ngày: 12 trực, 28 tú','']]],
+ ['len','Lenormand','#4f7a8a','L',[['len','Ý nghĩa 36 lá','36 lá'],['len-ket-hop','Kết hợp hai lá','630 cặp'],['gl','Grand Lenormand – Nội dung',''],['gl-longcuu','Bộ lông cừu vàng','6 lá'],['gl-troy','Chiến sự thành Troy','9 lá'],['gl-giakim','Nhà giả kim','7 lá'],['gl-tratu','Trật tự thời gian','12 lá'],['gl-biensu','Biến sự','19 lá']]],
+ ['tea','Tea Leaf','var(--ochre)','Tr',[['tea','Ý nghĩa 200 lá','181 biểu tượng + 18 lá'],['tea-phuong-phap','Phương pháp','']]]];
+const modOf=v=>v==='home'||v==='tim'?'':v.startsWith('gl')?'len':v.split('-')[0];
+function navs(view){const m=modOf(view);
+ $('#tnav').innerHTML=MODS.map(([k,t])=>`<a href="#${k}" class="${m===k?'on':''}">${t}</a>`).join('');
+ $('#bnav').innerHTML=`<a href="#home" class="${view==='home'?'on':''}"><b>Y</b>Trang chủ</a>`+MODS.map(([k,t,,g])=>`<a href="#${k}" class="${m===k?'on':''}"><b>${g}</b>${t}</a>`).join('')}
+function shell(view,title,lead,body){const m=MODS.find(x=>x[0]===modOf(view));
+ return `<div class="wrap"><div class="page" style="--c:${m[2]}"><aside class="side"><h2>${m[1]}</h2><nav>${m[4].map(([k,t])=>`<a href="#${k}" class="${view===k||(view.startsWith(k+'-la')&&k!=='tea')?'on':''}">${t}</a>`).join('')}</nav></aside><section><div class="ph"><h1>${title}</h1>${lead?`<p>${lead}</p>`:''}</div>${body}</section></div></div>`}
+const fig=(n,cap)=>`<button data-zoom="img/tv/${n}.jpg" data-cap="${esc(cap)}" aria-label="Phóng to: ${esc(cap)}"><img loading="lazy" src="img/tv/${n}.jpg" alt="${esc(cap)}"></button>`;
+const figs=list=>`<div class="card"><h3>Bảng gốc trong tài liệu</h3><div class="figs">${list.map(([n,c])=>fig(n,c)).join('')}</div><p class="note">Bấm vào ảnh để phóng to.</p></div>`;
+
+const V={};
+V.home=()=>`<div class="hero"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="980" cy="120" r="78" fill="#B85C38" opacity=".85"/><g fill="none" stroke="#C9973E" stroke-width="2" opacity=".55"><path d="M820 70c30-18 60-18 80 0s50 18 70 0"/><path d="M1040 205c25-15 50-15 70 0s40 15 60 0"/></g><path d="M0 330 120 230 210 300 330 170 430 280 540 200 660 300 760 210 880 290 1000 190 1120 280 1200 240V420H0Z" fill="#7A8450" opacity=".28"/><path d="M0 370 160 290 260 350 400 260 520 340 640 280 780 360 900 300 1040 360 1200 300V420H0Z" fill="#4a5232" opacity=".22"/><path d="M0 400 200 350 380 395 560 345 760 400 960 360 1200 395V420H0Z" fill="#2B2118" opacity=".12"/></svg>
+ <div class="hero-in"><div><h1>Sổ tra cứu<br>công việc <em>của Yul</em></h1><p>Ý nghĩa lá bài, thời gian, sức khỏe, nghề nghiệp, tử vi và các bảng tra, gom về một chỗ để tra nhanh khi đang đọc bài cho khách.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#tarot">Mở Tarot</a><a class="btn ghost" href="#tuvi-cung-menh">Tính cung mệnh</a></div></div><img class="logo" src="img/logo.jpg" alt="Logo Yul Tarot Reader"></div></div>
+ <div class="wrap" style="padding-top:0"><div class="mods">${MODS.map(([k,t,c,,items])=>`<div class="mod" style="--c:${c}"><h2><a href="#${k}">${t}</a></h2><p>${{tarot:'78 lá: thời gian, sức khỏe, chiêm tinh, nghề nghiệp',tuvi:'Can chi, nạp âm, cung phi, hướng, lộc mã quý nhân',len:'36 lá, 630 cặp kết hợp, Grand Lenormand',tea:'Bói lá trà: biểu tượng và cách trải'}[k]}</p><ul>${items.map(([h,n,s])=>`<li><a href="#${h}">${n}<span>${s}</span></a></li>`).join('')}</ul></div>`).join('')}</div></div>`;
+
+// ---- Tarot
+const timg=c=>`img/tarot/${c.id.toLowerCase()}.jpg`;
+const tile=c=>`<a class="ic tcard" href="#tarot-la-${slug(c.id)}"><img loading="lazy" src="${timg(c)}" alt="Lá ${esc(c.en)}"><div><b>${esc(c.en)}</b><small>${esc(c.vi)}${mbti(c.id)?' · '+mbti(c.id):''}</small></div></a>`;
+function tarotGrid(intro){const f=ui.tf,q=fold(ui.tq);const list=CARDS.filter(c=>(f==='all'||c.su===f)&&(!q||fold(c.en+' '+c.vi+' '+mbti(c.id)).includes(q)));
+ return `${intro||''}<div class="chips">${[['all','Tất cả'],['maj','Ẩn chính'],...SUITS.map(s=>[s[0],s[1]+' ('+s[0]+')'])].map(([k,t])=>`<button data-act="tf" data-v="${k}" class="${f===k?'on':''}">${t}</button>`).join('')}</div>
+ <input class="filter" data-f="tq" value="${esc(ui.tq)}" placeholder="Lọc theo tên lá, tiếng Việt hoặc MBTI…" aria-label="Lọc lá bài"><div class="tgrid">${list.map(tile).join('')||'<p>Không có lá nào khớp.</p>'}</div>`}
+const CREDIT='<p class="note" style="margin-top:16px">Hình lá bài: bộ Rider–Waite–Smith bản in gốc (Pamela Colman Smith, 1909), thuộc phạm vi công cộng, nguồn sacred-texts.com.</p>';
+V.tarot=()=>shell('tarot','Tra theo lá bài','Chọn một lá để xem cùng lúc thời gian, sức khỏe, nghề nghiệp và chiêm tinh của lá đó.',tarotGrid()+CREDIT);
+V['tarot-suc-khoe']=()=>{ui.tab='health';return shell('tarot-suc-khoe','Sức khỏe trong Tarot','Mỗi lá gồm: tổng quan, bộ phận cơ thể cần chú ý, các loại bệnh, thói quen nên thay đổi và lời khuyên. Chọn lá để đọc.',tarotGrid())};
+V['tarot-nghe-nghiep']=()=>{ui.tab='career';return shell('tarot-nghe-nghiep','Nghề nghiệp trong Tarot','Mỗi lá gồm: kiểu tính cách (MBTI), đặc điểm làm việc và danh sách công việc phù hợp. Chọn lá để đọc.',tarotGrid())};
+function cardPage(id){const c=CB[id];if(!c)return V.tarot();const h=D.health?.[id],k=D.career?.[id],wk=weeksOf(id),y=new Date().getFullYear();
+ const i=CARDS.indexOf(c),prev=CARDS[(i+77)%78],next=CARDS[(i+1)%78];
+ const tabs=[['health','Sức khỏe'],['career','Nghề nghiệp'],['time','Thời gian & chiêm tinh']];if(!tabs.some(t=>t[0]===ui.tab))ui.tab='health';
+ let body='';
+ if(ui.tab==='health')body=h?`<div class="card prose"><h3>Sức khỏe</h3>${h.html}</div>`:'<div class="card">Chưa có dữ liệu.</div>';
+ if(ui.tab==='career')body=k?`<div class="card prose"><h3>Nghề nghiệp</h3><p class="note">${esc(k.head)}</p>${k.html}</div>`:'<div class="card">Chưa có dữ liệu.</div>';
+ if(ui.tab==='time')body=`<div class="card"><dl class="kv">${astroOf(c)?`<dt>Chiêm tinh</dt><dd>${esc(astroOf(c))}</dd>`:''}${c.maj&&MDAY[id]?`<dt>Ngày trong tuần</dt><dd>${MDAY[id]}</dd>`:''}${c.maj?`<dt>Gợi ý thời gian</dt><dd>${esc(cap(TIMING[+id.slice(1)]))}</dd>`:''}${wk.length?`<dt>Tuần trong năm</dt><dd>Tuần ${wk.join(', ')} · năm ${y}: ${wk.map(w=>weekRange(y,w)).join(', ')}</dd>`:''}${WDAY.filter(w=>w[1]===id).map(w=>`<dt>Lá báo “thứ”</dt><dd>${w[0]}</dd>`).join('')}</dl>${!c.maj&&!wk.length?'<p class="note">Lá này không có trong bảng 52 tuần.</p>':''}</div>`;
+ return shell('tarot',esc(c.en),`${esc(c.vi)}${mbti(id)?' · '+mbti(id):''}${astroOf(c)?' · '+esc(astroOf(c)):''}`,`<div class="crumb"><a href="#tarot">← Tất cả lá</a> · <a href="#tarot-la-${slug(prev.id)}">‹ ${esc(prev.en)}</a> · <a href="#tarot-la-${slug(next.id)}">${esc(next.en)} ›</a></div>
+ <div class="tbig"><img src="${timg(c)}" alt="Lá ${esc(c.en)}" data-zoom="${timg(c)}" data-cap="${esc(c.en)} · ${esc(c.vi)}"><div><dl class="kv">${mbti(id)?`<dt>MBTI</dt><dd>${mbti(id)}</dd>`:''}${astroOf(c)?`<dt>Chiêm tinh</dt><dd>${esc(astroOf(c))}</dd>`:''}${wk.length?`<dt>Tuần</dt><dd>${wk.join(', ')}</dd>`:''}${c.maj&&MDAY[id]?`<dt>Ngày</dt><dd>${MDAY[id]}</dd>`:''}</dl></div></div><div class="tabs" role="tablist">${tabs.map(([t,n])=>`<button role="tab" data-act="tab" data-v="${t}" class="${ui.tab===t?'on':''}" aria-selected="${ui.tab===t}">${n}</button>`).join('')}</div>${body}`)}
+V['tarot-thoi-gian']=()=>{const d=ui.date||new Date().toISOString().slice(0,10);const dt=new Date(d+'T12:00');const w=Math.min(52,Math.floor((dt-new Date(dt.getFullYear(),0,1,12))/864e5/7)+1),wc=CB[WEEKS[w-1]];
+ return shell('tarot-thoi-gian','Thời gian trong Tarot','Tuần 1 tính từ ngày 1/1, đủ 7 ngày là một tuần. Mỗi tuần ứng với một lá ẩn phụ.',`
+ <div class="card"><h3>Tra tuần theo ngày</h3><div class="form"><label>Chọn ngày<input type="date" data-f="date" value="${d}"></label></div><p style="margin:8px 0 0">Ngày ${d.split('-').reverse().join('/')} thuộc <b>tuần ${w}</b> (${weekRange(dt.getFullYear(),w)}) → <a href="#tarot-la-${slug(wc.id)}"><b>${esc(wc.en)}</b></a></p><a href="#tarot-la-${slug(wc.id)}"><img src="${timg(wc)}" alt="${esc(wc.en)}" style="width:110px;border-radius:8px;margin-top:10px"></a></div>
+ <div class="card"><h3>Bảng 52 tuần</h3><div class="weeks">${WEEKS.map((id,i)=>`<a href="#tarot-la-${slug(id)}" class="${i+1===w?'now':''}"><b>${i+1}</b>${esc(CB[id].en)}</a>`).join('')}</div></div>
+ <div class="card"><h3>Gợi ý thời gian của ẩn chính</h3><table><tbody>${MAJ.map((m,i)=>`<tr><td style="white-space:nowrap"><a href="#tarot-la-m${pad(i)}"><b>${esc(m[0])}</b></a></td><td>${esc(cap(TIMING[i]))}</td></tr>`).join('')}</tbody></table></div>
+ <div class="row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px"><div class="card"><h3>Ẩn chính và ngày trong tuần</h3><table><tbody>${Object.entries(MDAY).map(([id,d])=>`<tr><td>${esc(CB[id].en)}</td><td>${d}</td></tr>`).join('')}</tbody></table></div>
+ <div class="card"><h3>Lá báo “thứ” xảy ra sự kiện</h3><table><tbody>${WDAY.map(([d,id])=>`<tr><td>${d}</td><td>${esc(CB[id].en)}</td></tr>`).join('')}</tbody></table><p class="note">Tài liệu có hai bảng ngày cho ẩn chính và chúng không trùng nhau ở vài lá (ví dụ The Sun: Thứ 3 ở bảng trái, Chủ nhật ở bảng này). App giữ nguyên cả hai.</p></div></div>`)};
+V['tarot-chiem-tinh']=()=>shell('tarot-chiem-tinh','Chiêm tinh trong Tarot','Hành tinh và cung hoàng đạo ứng với từng lá.',`
+ <div class="card"><h3>Ẩn chính</h3><div class="scroll"><table><thead><tr><th>Lá</th><th>Hành tinh</th><th>Cung hoàng đạo</th></tr></thead><tbody>${MAJ.map((m,i)=>{const a=ASTRO['M'+pad(i)]||{};return `<tr><td><a href="#tarot-la-m${pad(i)}">${esc(m[0])}</a></td><td>${esc(a.p||'')}</td><td>${esc(a.z||'')}</td></tr>`}).join('')}</tbody></table></div></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">${SUITS.map(([su,svi])=>`<div class="card"><h3>${svi} (${su})</h3><table><tbody><tr><td><a href="#tarot-la-ace-${slug(su)}">Ace</a></td><td>${DEC[su][0]}</td></tr>${[2,3,4,5,6,7,8,9,10].map(r=>`<tr><td><a href="#tarot-la-${r}-${slug(su)}">${r} of ${su}</a></td><td>${DEC[su][r-1][0]} & ${DEC[su][r-1][1]}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
+ <div class="card"><h3>Ảnh gốc trong tài liệu</h3><div class="figs">${[[1,'Ẩn phụ và chiêm tinh (1)'],[2,'Ẩn phụ và chiêm tinh (2)'],[3,'Vòng hoàng đạo và lá bài']].map(([n,c])=>fig(n,c)).join('')}</div></div>`);
+V['tarot-so-lap']=()=>shell('tarot-so-lap','Số lặp','Ý nghĩa khi nhiều lá cùng số hoặc cùng cấp bậc xuất hiện trong một trải bài.',`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px">${(D.repeat||[]).map(([l,t])=>`<div class="card" style="margin:0"><h3 style="font-size:21px">${esc(l)}</h3><p style="margin:0">${esc(t)}</p></div>`).join('')}</div>`);
+
+// ---- Tử vi
+const yearForm=(two)=>`<div class="form"><label>Năm sinh (âm lịch)<input type="number" inputmode="numeric" data-f="yr" value="${ui.yr}" min="1800" max="2200"></label><label>Giới tính<select data-f="sex"><option value="nam" ${ui.sex==='nam'?'selected':''}>Nam</option><option value="nu" ${ui.sex==='nu'?'selected':''}>Nữ</option></select></label>${two?`<label>Năm sinh người kia<input type="number" inputmode="numeric" data-f="yr2" value="${ui.yr2}"></label>`:''}</div><p class="note">Dùng năm âm lịch: người sinh trước Tết Nguyên đán tính theo năm trước.</p>`;
+V.tuvi=()=>{const y=+ui.yr,I=yInfo(y),th=TUHOA[I.can];
+ return shell('tuvi','Thiên can địa chi & Tứ hóa','Nhập năm sinh để xem can chi, ngũ hành, tứ hóa và các quan hệ hợp, khắc, xung.',`<div class="card">${yearForm()}
+ <div class="big">${CAN[I.can]} ${CHI[I.chi]}</div><p style="margin:4px 0 0">Tuổi con ${GIAP[I.chi].toLowerCase()} · can ${I.can%2===0?'dương':'âm'} · ${esc(I.gn)}</p>
+ <div class="stats"><div><span>Thiên can</span><b>${CAN[I.can]} – hành ${HANH_CAN[I.can]}</b></div><div><span>Địa chi</span><b>${CHI[I.chi]} – hành ${HANH_CHI[I.chi]}</b></div><div><span>Mệnh nạp âm</span><b>${I.na[0]}</b></div><div><span>Can hợp</span><b>${CAN[HOPCAN[I.can]]}</b></div><div><span>Can khắc</span><b>${CAN[KHACCAN[I.can]]}</b></div><div><span>Tam hợp</span><b>${TAMHOP.find(g=>g.includes(I.chi)).map(i=>CHI[i]).join(' – ')}</b></div><div><span>Lục hợp</span><b>${CHI[LUCHOP[I.chi]]}</b></div><div><span>Lục xung</span><b>${CHI[XUNG(I.chi)]}</b></div></div></div>
+ <div class="card"><h3>Tứ hóa theo can năm ${CAN[I.can]}</h3><div class="stats">${['Hóa Lộc','Hóa Quyền','Hóa Khoa','Hóa Kỵ'].map((t,i)=>`<div><span>${t}</span><b>${th[i]}</b></div>`).join('')}</div>
+ <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Can</th><th>Lộc</th><th>Quyền</th><th>Khoa</th><th>Kỵ</th></tr></thead><tbody>${TUHOA.map((r,i)=>`<tr class="${i===I.can?'hl':''}"><td><b>${CAN[i]}</b></td>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+ <div class="card"><h3>Hợp can – khắc can</h3><table><thead><tr><th>Can</th><th>Hành</th><th>Hợp</th><th>Khắc</th></tr></thead><tbody>${CAN.map((c,i)=>`<tr class="${i===I.can?'hl':''}"><td><b>${c}</b></td><td>${HANH_CAN[i]}</td><td>${CAN[HOPCAN[i]]}</td><td>${CAN[KHACCAN[i]]}</td></tr>`).join('')}</tbody></table></div>
+ ${figs([[5,'Bảng tứ hóa'],[8,'Hợp can – khắc can'],[13,'Ngũ hành & bát quái']])}`)};
+V['tuvi-hoa-giap']=()=>{const y=+ui.yr,I=yInfo(y),base=1924;
+ return shell('tuvi-hoa-giap','Lục thập hoa giáp','60 cặp can chi và mệnh nạp âm. Dòng tô màu là năm đang chọn.',`<div class="card">${yearForm()}<div class="big">${CAN[I.can]} ${CHI[I.chi]} · ${I.na[0]}</div><p style="margin:4px 0 0">${I.na[1]} · số thứ tự ${I.i+1}/60</p></div>
+ <div class="card"><div class="scroll"><table><thead><tr><th>STT</th><th>Can chi</th><th>Năm</th><th>Nạp âm</th><th>Dịch nghĩa</th><th>Giải nghĩa tuổi</th></tr></thead><tbody>${Array.from({length:60},(_,i)=>`<tr class="${i===I.i?'hl':''}"><td>${i+1}</td><td><b>${CAN[i%10]} ${CHI[i%12]}</b></td><td>${base+i}, ${base+i+60}${base+i-60>=1864?', '+(base+i-60):''}</td><td>${NAPAM[i>>1][0]}</td><td>${NAPAM[i>>1][1]}</td><td>${esc(GIAINGHIA[i]||'')}</td></tr>`).join('')}</tbody></table></div></div>
+ ${figs([[4,'Bảng lục thập hoa giáp và nạp âm'],[17,'Lục thập hoa giáp 1 (khắc chi, xung can)'],[15,'Lục thập hoa giáp 2 (khắc chi, xung can)'],[16,'Lục thập hoa giáp kết hợp ngũ hành nạp âm'],[10,'Năm sinh và mệnh']])}`)};
+V['tuvi-cung-menh']=()=>{const y=+ui.yr,male=ui.sex==='nam',I=yInfo(y),q=cung(y,male),qi=QINFO[q],row=Q8.indexOf(q),y2=+ui.yr2,q2=cung(y2,!male),rel=male?DUNIEN[row][Q8.indexOf(q2)]:DUNIEN[Q8.indexOf(q2)][row];
+ const src=(D.cung||[]).find(r=>+r[0]===y);
+ const grid=['Tây Bắc','Bắc','Đông Bắc','Tây','','Đông','Tây Nam','Nam','Đông Nam'];
+ const byDir=Object.fromEntries(Q8.map((g,j)=>[QINFO[g][1],DUNIEN[row][j]]));
+ return shell('tuvi-cung-menh','Cung – mệnh – hướng','Cung phi bát trạch, mệnh nạp âm và hướng tốt xấu theo năm sinh và giới tính.',`<div class="card">${yearForm(true)}
+ <div class="big">Cung ${q} · ${qi[0]}</div><p style="margin:4px 0 0">${CAN[I.can]} ${CHI[I.chi]} · ${male?'Nam':'Nữ'} · mệnh ${I.na[0]} (${I.na[1]}) · ${qi[2]} tứ mệnh</p>
+ ${src?`<p class="note">Bảng tra trong tài liệu ghi: cung nam ${esc(src[5])}, cung nữ ${esc(src[6])}, mệnh ${esc(src[4])}.</p>`:''}
+ <h4>Tám hướng theo cung ${q}</h4><div class="dirs">${grid.map(d=>d?`<div class="${GOOD.includes(byDir[d])?'good':'bad'}"><b>${d}</b>${byDir[d]}</div>`:`<div class="mid"><b>${q}</b>${qi[1]}</div>`).join('')}</div>
+ <p class="note">Tốt: Sinh khí, Thiên y, Diên niên, Phục vị. Xấu: Tuyệt mệnh, Ngũ quỷ, Lục sát, Họa hại.</p></div>
+ <div class="card"><h3>Hợp cung vợ chồng</h3><p style="margin:0">${male?'Chồng':'Vợ'} ${y} cung <b>${q}</b> · ${male?'vợ':'chồng'} ${y2} cung <b>${q2}</b> → <span class="pill ${GOOD.includes(rel)?'g':'r'}">${rel}</span></p>
+ <div class="scroll" style="margin-top:10px"><table><thead><tr><th>Chồng \\ Vợ</th>${Q8.map(g=>`<th>${g}</th>`).join('')}</tr></thead><tbody>${Q8.map((g,i)=>`<tr><td><b>${g}</b></td>${DUNIEN[i].map(x=>`<td><span class="pill ${GOOD.includes(x)?'g':'r'}">${x}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+ <div class="card"><h3>Bảng cung mệnh 1930 – 2030 (trong tài liệu)</h3><input class="filter" data-f="cq" value="${esc(ui.cq||'')}" placeholder="Lọc theo năm, can chi, mệnh…"><div class="scroll" style="max-height:520px;overflow:auto"><table><thead><tr><th>Năm</th><th>Âm lịch</th><th>Giải nghĩa</th><th>Ngũ hành</th><th>Mệnh</th><th>Cung nam</th><th>Cung nữ</th></tr></thead><tbody>${(D.cung||[]).filter(r=>!ui.cq||fold(r.join(' ')).includes(fold(ui.cq))).map(r=>`<tr class="${+r[0]===y?'hl':''}">${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+ ${figs([[6,'Cung mệnh và hướng theo năm (1)'],[11,'Cung mệnh nam nữ (2)'],[7,'Du niên theo cung chồng / chủ nhà'],[12,'Bát trạch chồng – vợ'],[13,'Ngũ hành & bát quái']])}`)};
+V['tuvi-loc-ma']=()=>{const y=+ui.yr,I=yInfo(y);
+ return shell('tuvi-loc-ma','Lộc · Mã · Quý nhân','Lộc tính theo thiên can, Mã tính theo tam hợp địa chi, Quý nhân tính theo thiên can.',`<div class="card">${yearForm()}<div class="big">${CAN[I.can]} ${CHI[I.chi]}</div>
+ <div class="stats"><div><span>Lộc tồn (theo can ${CAN[I.can]})</span><b>${CHI[LOC[I.can]]}</b></div><div><span>Thiên mã (theo chi ${CHI[I.chi]})</span><b>${CHI[MA(I.chi)]}</b></div><div><span>Quý nhân (theo can ${CAN[I.can]})</span><b>${QUYNHAN[I.can].map(i=>CHI[i]).join(' và ')}</b></div></div></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px"><div class="card"><h3>Lộc</h3><table><tbody>${CAN.map((c,i)=>`<tr class="${i===I.can?'hl':''}"><td>${c}</td><td>lộc ở ${CHI[LOC[i]]}</td></tr>`).join('')}</tbody></table></div>
+ <div class="card"><h3>Mã</h3><table><tbody>${TAMHOP.map(g=>`<tr class="${g.includes(I.chi)?'hl':''}"><td>${g.map(i=>CHI[i]).join(', ')}</td><td>Mã ở ${CHI[MA(g[0])]}</td></tr>`).join('')}</tbody></table></div>
+ <div class="card"><h3>Quý nhân</h3><table><tbody>${QN_NOTE.map(t=>`<tr><td>${t}</td></tr>`).join('')}</tbody></table><p class="note">Bài thơ: Giáp, Mậu, Canh Ngưu Dương · Ất, Kỷ Thử Hầu hương · Bính, Đinh Trư Kê vị · Nhâm, Quý Xà Thố tang · Lục, Tân tầm Mã Hổ · Thử thị Quý Nhân hương.</p></div></div>
+ ${figs([[20,'Lộc'],[19,'Mã'],[18,'Quý nhân']])}`)};
+V['tuvi-trang-sinh']=()=>{const c=+ui.can;
+ return shell('tuvi-trang-sinh','Vòng tràng sinh của 10 thiên can','Chọn thiên can để xem 12 giai đoạn của vòng tràng sinh rơi vào địa chi nào. Can dương đi thuận, can âm đi nghịch.',`<div class="card"><div class="chips">${CAN.map((x,i)=>`<button data-act="can" data-v="${i}" class="${i===c?'on':''}">${x}</button>`).join('')}</div>
+ <div class="stats">${TS.map((t,k)=>`<div style="${[0,3,4].includes(k)?'border-color:var(--olive);background:color-mix(in srgb,var(--olive) 18%,var(--cream))':''}"><span>${t}</span><b>${CHI[tsChi(c,k)]}</b></div>`).join('')}</div></div>
+ <div class="card"><h3>Bảng đầy đủ</h3><div class="scroll"><table><thead><tr><th>Giai đoạn</th>${[0,2,4,6,8,1,3,5,7,9].map(i=>`<th class="${i===c?'hl':''}">${CAN[i]}</th>`).join('')}</tr></thead><tbody>${TS.map((t,k)=>`<tr><td><b>${t}</b></td>${[0,2,4,6,8,1,3,5,7,9].map(i=>`<td style="${i===c?'background:color-mix(in srgb,var(--ochre) 22%,transparent)':''}">${CHI[tsChi(i,k)]}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+ ${figs([[21,'Bảng vòng tràng sinh của 10 thiên can']])}`)};
+V['tuvi-xem-ngay']=()=>shell('tuvi-xem-ngay','Xem ngày: 12 trực và 28 tú','Bảng ý nghĩa tốt xấu của thập nhị trực và nhị thập bát tú trong tài liệu.',`<div class="card"><h3>12 trực</h3><p>Trực Trừ, Định, Nguy, Khai là Tứ hộ thần, đem lại cát lợi. Trực Chấp, Kiến (Kiên) bán cát bán hung. Trực Bế, Mãn, Bình, Phá, Thành, Thu mang nhiều điềm xấu, theo bảng trong tài liệu.</p></div>${figs([[9,'Ý nghĩa tốt xấu của 12 trực'],[14,'Ý nghĩa tốt xấu của 28 sao (nhị thập bát tú)']])}`);
+
+// ---- Lenormand
+const lenTile=n=>`<a class="ic tall" href="#len-la-${n}"><img loading="lazy" src="img/len/${n}.jpg" alt="${esc(lname(n))}"><div><b>${n}. ${esc(lname(n))}</b><small>${LVI[n]} · ${PLAY[n]||''}</small></div></a>`;
+V.len=()=>{const q=fold(ui.lq);const ns=Array.from({length:36},(_,i)=>i+1).filter(n=>!q||fold(lname(n)+' '+LVI[n]+' '+(LC(n)?.f||[]).map(f=>f[1]).join(' ')).includes(q));
+ return shell('len','Ý nghĩa 36 lá Lenormand','Bấm vào lá để xem từ khóa, nghề nghiệp, sức khỏe, tình cảm, thời gian và các cặp kết hợp.',`<input class="filter" data-f="lq" value="${esc(ui.lq)}" placeholder="Lọc theo tên hoặc từ khóa (vd: tin tức, tiền, sức khỏe)…"><div class="igrid">${ns.map(lenTile).join('')||'<p>Không có lá nào khớp.</p>'}</div>`)};
+function lenPage(n){const c=LC(n);if(!c)return V.len();const cs=(D.len.combos||[]).filter(x=>x[0]===n||x[1]===n);
+ return shell('len',`${n}. ${esc(c.name)}`,`${LVI[n]} · lá bài tây: ${PLAY[n]||'–'}`,`<div class="crumb"><a href="#len">← 36 lá</a> · <a href="#len-la-${n>1?n-1:36}">‹ trước</a> · <a href="#len-la-${n<36?n+1:1}">sau ›</a></div>
+ <div class="card split" style="--w:180px"><img src="img/len/${n}.jpg" alt="${esc(c.name)}" style="border-radius:10px;width:100%"><dl class="kv">${c.f.filter(f=>f[0]).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${nl(v)}</dd>`).join('')}</dl></div>
+ <div class="card"><h3>Kết hợp với lá khác (${cs.length})</h3><div class="combo">${cs.map(([a,b,t])=>{const o=a===n?b:a;return `<b><a href="#len-la-${o}">+ ${esc(lname(o))} (${o})</a></b><span>${esc(t)}</span>`}).join('')}</div></div>`)}
+V['len-ket-hop']=()=>{const a=+ui.c1,b=+ui.c2,[x,y]=a<b?[a,b]:[b,a],hit=(D.len.combos||[]).find(c=>c[0]===x&&c[1]===y);const opt=v=>Array.from({length:36},(_,i)=>`<option value="${i+1}" ${i+1===v?'selected':''}>${i+1}. ${esc(lname(i+1))} – ${LVI[i+1]}</option>`).join('');
+ return shell('len-ket-hop','Kết hợp hai lá Lenormand','Chọn hai lá để xem ý nghĩa khi đi cùng nhau.',`<div class="card"><div class="form"><label>Lá thứ nhất<select data-f="c1">${opt(a)}</select></label><label>Lá thứ hai<select data-f="c2">${opt(b)}</select></label></div>
+ <div style="display:flex;gap:14px;align-items:center;margin-top:12px;flex-wrap:wrap"><img src="img/len/${a}.jpg" alt="" style="width:90px;border-radius:8px"><span class="big">+</span><img src="img/len/${b}.jpg" alt="" style="width:90px;border-radius:8px"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 6px;font-size:26px">${esc(lname(a))} + ${esc(lname(b))}</h3><p style="margin:0;font-size:18px">${a===b?'Hãy chọn hai lá khác nhau.':hit?esc(hit[2]):'Tài liệu chưa có ý nghĩa cho cặp này.'}</p></div></div></div>`)};
+// ---- Grand Lenormand
+const GLK=['noidung','longcuu','troy','giakim','tratu','biensu'];
+function glPage(k){const g=D.gl?.[k];if(!g)return V.len();const view=k==='noidung'?'gl':'gl-'+k;
+ const intro=g.intro.replace(/<figure class="gimg" data-img="(\d+)"><\/figure>/g,(_,n)=>`<button class="ic" style="max-width:620px;margin:10px 0" data-zoom="img/gl/${n}.jpg" data-cap="Grand Lenormand"><img loading="lazy" src="img/gl/${n}.jpg" alt="Hình minh họa Grand Lenormand" style="aspect-ratio:auto"></button>`);
+ return shell(view,k==='noidung'?'Grand Lenormand – Nội dung':esc(g.title),k==='noidung'?'Grand Jeu de Mlle. Lenormand: 52 lá chia 5 nhóm, cách đọc, bản đồ cuộc đời và cách tính thời gian.':`${g.cards.length} lá. Bấm vào cheatsheet để phóng to.`,
+ `${k==='noidung'?`<div class="card prose">${intro}</div>`:`${g.intro?`<details class="card"><summary style="cursor:pointer;font-weight:600">Giới thiệu nhóm</summary><div class="prose" style="margin-top:10px">${intro}</div></details>`:''}
+ <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px">${g.cards.map(c=>`<div class="card" style="margin:0;padding:12px"><button class="ic" style="width:100%;border:0" data-zoom="img/gl/${c.img}.jpg" data-cap="${esc(c.name)}"><img loading="lazy" src="img/gl/${c.img}.jpg" alt="${esc(c.name)}" style="aspect-ratio:940/788"></button><h3 style="font-size:21px;margin:10px 0 4px">${esc(c.name)}</h3><p style="margin:0;font-size:14.5px">${esc(c.cap)}</p></div>`).join('')}</div>`}`)}
+GLK.forEach(k=>V[k==='noidung'?'gl':'gl-'+k]=()=>glPage(k));
+
+// ---- Tea leaf
+const T=()=>D.tea?.cards||[];
+V.tea=()=>{const q=fold(ui.eq||'');const list=T().map((c,i)=>[c,i]).filter(([c])=>!q||fold(c.en+' '+c.vi+' '+c.key+' '+c.desc).includes(q));
+ return shell('tea','Ý nghĩa lá Tea Leaf','181 biểu tượng bói lá trà, cùng 12 lá tháng và 6 lá chủ đề dùng khi trải bài. Tìm theo tên tiếng Anh, tiếng Việt hoặc ý nghĩa.',`<input class="filter" data-f="eq" value="${esc(ui.eq||'')}" placeholder="VD: thuyền, tiền, love, chuyến đi…"><p class="note">${list.length} biểu tượng</p>
+ <div class="igrid">${list.map(([c,i])=>`<a class="ic" href="#tea-la-${i}"><img loading="lazy" src="img/${c.img}" alt="${esc(c.en)}"><div><b>${esc(c.en)}</b><small>${esc(c.vi)} · ${esc(c.key)}</small></div></a>`).join('')}</div>
+ <div class="card" style="margin-top:18px"><h3>12 lá tháng & 6 lá chủ đề (Astral House)</h3><div class="igrid">${(D.tea?.extra||[]).map(x=>`<button class="ic" data-zoom="img/${x.img}" data-cap="${esc(x.n)}"><img loading="lazy" src="img/${x.img}" alt="${esc(x.n)}"><div><b>${esc(x.n)}</b></div></button>`).join('')}</div></div>`)};
+function teaPage(i){const c=T()[i];if(!c)return V.tea();const n=T().length;
+ return shell('tea',esc(c.en),esc(c.vi),`<div class="crumb"><a href="#tea">← Tất cả biểu tượng</a> · <a href="#tea-la-${(i+n-1)%n}">‹ ${esc(T()[(i+n-1)%n].en)}</a> · <a href="#tea-la-${(i+1)%n}">${esc(T()[(i+1)%n].en)} ›</a></div>
+ <div class="card split" style="--w:240px"><img src="img/${c.img}" alt="${esc(c.en)}" style="border-radius:50%;width:100%"><div><h4 style="margin-top:0">Ý nghĩa</h4><p style="font:600 22px/1.3 'Cormorant Garamond',serif;margin:0 0 10px">${esc(c.key)}</p><h4>Mô tả lá bài</h4><p style="margin:0">${esc(c.desc)}</p></div></div>`)}
+V['tea-phuong-phap']=()=>shell('tea-phuong-phap','Phương pháp bói trà','Lịch sử, cách đọc lá trà trong tách và ba cách trải bộ Tea Leaf Fortune Cards: năm tới, tuần tới, kim tự tháp Astral House.',`<div class="card prose" style="max-width:820px">${D.tea?.method||''}</div>`);
+
+// ---- Tìm kiếm toàn bộ
+let IDX=null;
+function buildIdx(){IDX=[];const add=(sec,t,sub,href,body)=>{const o=String(body||'').replace(/\s+/g,' ').normalize('NFC');IDX.push({sec,t,sub,href,k:fold(t+' '+sub),o,b:fold(o)})};
+ const strip=h=>String(h||'').replace(/<[^>]+>/g,' ');
+ CARDS.forEach(c=>{add('Tarot',c.en,c.vi+(mbti(c.id)?' · '+mbti(c.id):''),'tarot-la-'+slug(c.id),strip(D.health?.[c.id]?.html)+' '+strip(D.career?.[c.id]?.html)+' '+astroOf(c))});
+ for(let n=1;n<=36;n++){const c=LC(n);if(c)add('Lenormand',`${n}. ${c.name}`,LVI[n],'len-la-'+n,c.f.map(f=>f[1]).join(' '))}
+ (D.len?.combos||[]).forEach(([a,b,t])=>add('Lenormand kết hợp',`${lname(a)} + ${lname(b)}`,t,'len-la-'+a,''));
+ GLK.slice(1).forEach(k=>(D.gl?.[k]?.cards||[]).forEach(c=>add('Grand Lenormand',c.name,D.gl[k].title,'gl-'+k,c.cap)));
+ T().forEach((c,i)=>add('Tea Leaf',c.en,c.vi+' · '+c.key,'tea-la-'+i,c.desc));
+ (D.repeat||[]).forEach(([l,t])=>add('Tarot số lặp',l,t,'tarot-so-lap',''));
+ (D.cung||[]).forEach(r=>add('Tử vi',r[0]+' · '+r[1],r[4]+' · cung nam '+r[5]+', nữ '+r[6],'tuvi-cung-menh',r[2]))}
+function snippet(text,q){const f=fold(text),i=f.indexOf(q);if(i<0)return'';const a=Math.max(0,i-50);return(a?'…':'')+esc(text.slice(a,i))+'<mark>'+esc(text.slice(i,i+q.length))+'</mark>'+esc(text.slice(i+q.length,i+q.length+80))+'…'}
+V.tim=()=>{const q=fold(ui.q.trim());if(!IDX)buildIdx();
+ const head=IDX.filter(x=>q&&x.k.includes(q)),body=IDX.filter(x=>q&&!x.k.includes(q)&&x.b.includes(q));
+ const yr=/^\d{4}$/.test(q)?+q:0;
+ return `<div class="wrap"><div class="ph"><h1>Tìm kiếm</h1><p>${q?`${head.length+body.length} kết quả cho “${esc(ui.q)}”`:'Gõ vào ô tìm kiếm ở trên.'}</p></div>
+ ${yr?`<div class="card"><h3>Năm ${yr}</h3><p style="margin:0">${CAN[yInfo(yr).can]} ${CHI[yInfo(yr).chi]} · ${yInfo(yr).na[0]} · cung nam ${cung(yr,1)}, cung nữ ${cung(yr,0)} · <a href="#tuvi-cung-menh" data-act="setyr" data-v="${yr}">xem chi tiết</a></p></div>`:''}
+ <div class="card res" style="padding:6px">${[...head,...body].slice(0,150).map(x=>`<a href="#${x.href}"><em>${x.sec}</em><b>${esc(x.t)}</b><small>${esc(x.sub).slice(0,160)}</small>${!x.k.includes(q)?`<small>${snippet(x.o,q)}</small>`:''}</a>`).join('')||(q?'<p style="padding:12px">Không tìm thấy.</p>':'')}</div></div>`};
+
+/* ===== ĐIỀU HƯỚNG ===== */
+function route(){const h=location.hash.slice(1)||'home';let html;
+ if(h.startsWith('tarot-la-'))html=cardPage(unslug(h.slice(9)));
+ else if(h.startsWith('len-la-'))html=lenPage(+h.slice(7));
+ else if(h.startsWith('tea-la-'))html=teaPage(+h.slice(7));
+ else html=(V[h]||V.home)();
+ navs(V[h]||h.includes('-la-')?h:'home');$('#main').innerHTML=html;keep()}
+function rerender(keepScroll){const y=scrollY,a=document.activeElement,f=a&&a.dataset&&a.dataset.f,pos=a&&a.selectionStart;route();if(keepScroll)scrollTo(0,y);if(f){const el=document.querySelector(`[data-f="${f}"]`);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z){e.preventDefault();$('#lb').innerHTML=`<div class="lb" role="dialog" aria-label="Ảnh phóng to"><button class="btn sm" data-close>Đóng</button><img src="${z.dataset.zoom}" alt="${esc(z.dataset.cap||'')}"><p>${esc(z.dataset.cap||'')}</p></div>`;return}
+ if(e.target.closest('.lb')){$('#lb').innerHTML='';return}
+ const a=e.target.closest('[data-act]');if(!a)return;const v=a.dataset.v;
+ if(a.dataset.act==='tf'){ui.tf=v;rerender(1)}else if(a.dataset.act==='tab'){ui.tab=v;rerender(1)}else if(a.dataset.act==='can'){ui.can=+v;rerender(1)}else if(a.dataset.act==='setyr'){ui.yr=+v}});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').innerHTML=''});
+let tm;document.addEventListener('input',e=>{const k=e.target.dataset.f;if(!k)return;const v=e.target.value;
+ if(['yr','yr2'].includes(k)){if(!/^\d{4}$/.test(v))return;ui[k]=+v}else ui[k]=v;
+ if(e.target.tagName==='SELECT'||e.target.type==='date')return rerender(1);
+ clearTimeout(tm);tm=setTimeout(()=>rerender(1),220)});
+document.addEventListener('change',e=>{const k=e.target.dataset.f;if(!k)return;if(e.target.tagName==='SELECT'){ui[k]=e.target.value;rerender(1)}});
+$('#q').value=ui.q||'';
+$('#q').addEventListener('input',e=>{ui.q=e.target.value;clearTimeout(tm);tm=setTimeout(()=>{if(location.hash!=='#tim')location.hash='tim';else rerender(1)},250)});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){ui.q=e.target.value;location.hash==='#tim'?rerender():location.hash='tim'}});
+if(!window.YUL_DATA)$('#main').innerHTML='<div class="wrap"><div class="card">Không tải được dữ liệu (data.js).</div></div>';else route();
+}
+</script>
+</body>
+</html>
